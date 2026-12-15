@@ -6,7 +6,7 @@ exclude = ["vendor"]
 default-members = ["crates/*", "apps/gridcraft", "apps/gridcraft-cli", "xtask"]
 
 [workspace.package]
-version = "1.0.4"
+version = "1.0.5"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
@@ -86,6 +86,10 @@ too_many_arguments = "deny"
 wildcard_imports = "deny"
 dbg_macro = "warn"
 todo = "warn"
+# Lusk Tab : clippy 1.100 (sur GitHub depuis fin novembre 2026) étend cette règle de style aux
+# index de champs (`t.rows[r]`) et signale des boucles `for r in 0..n` correctes ; on la coupe,
+# comme pour Lusk Texte.
+needless_range_loop = "allow"
 
 [profile.dev.package."*"]
 opt-level = 2

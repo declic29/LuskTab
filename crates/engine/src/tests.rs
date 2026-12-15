@@ -2597,8 +2597,9 @@ fn ods_open_keeps_formulas_and_saves_as_ods() {
     for (name, title) in [("source.ods", "source.ods"), ("source.xlsx", "source (imported).ods")] {
         let mut s = s();
         let r = s.execute("file.open", json!({"name": name, "base64": crate::io::base64_encode(&bytes)})).unwrap();
-        assert!(!r["warnings"].as_array().unwrap().is_empty());
-        assert!(s.take_ui_requests().iter().any(|r| matches!(r, crate::UiRequest::Message(_))));
+        // Lusk Tab : un .ods sans rien de perdu s'ouvre sans fenêtre de message.
+        assert!(r["warnings"].as_array().unwrap().is_empty(), "{r}");
+        assert!(!s.take_ui_requests().iter().any(|r| matches!(r, crate::UiRequest::Message(_))));
         assert!(s.doc().unwrap().path.is_none());
         // Lusk Tab : an .ods file keeps its name and format; .ods content under another name is
         // an import, saved under a new name.

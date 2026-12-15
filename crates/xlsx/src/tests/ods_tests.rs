@@ -54,7 +54,7 @@ fn ods_typed_values_and_formulas_survive_xlsx() {
         <table:table-cell office:value-type="boolean" office:boolean-value="0"/>
     "#);
     let (wb, report) = read_ods(&bytes).unwrap();
-    assert!(report.warnings.iter().any(|w| w.contains("(.ods)") && w.contains("formulas")));
+    assert!(!report.warnings.iter().any(|w| w.contains("(.ods)")), "no notice that everything was kept");
     assert!(report.warnings.iter().any(|w| w.contains("unsupported or missing")));
     let expected = [
         Value::Number(42.5),
@@ -143,7 +143,7 @@ fn ods_dates_and_durations_use_formats_and_unsupported_values_stay_text() {
     }
     assert_eq!(wb.styles.get(s.cell(CellRef::new(0, 0)).unwrap().style).num_fmt.0.as_ref(), "yyyy-mm-dd");
     assert_eq!(wb.styles.get(s.cell(CellRef::new(0, 2)).unwrap().style).num_fmt.0.as_ref(), "[h]:mm:ss.000");
-    assert_eq!(report.warnings.len(), 2);
+    assert_eq!(report.warnings.len(), 1);
 }
 
 #[test]

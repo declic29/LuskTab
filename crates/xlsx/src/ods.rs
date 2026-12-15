@@ -107,8 +107,6 @@ pub fn read_ods(bytes: &[u8]) -> Result<(Workbook, ReadReport), IoError> {
     Ok((import.wb, import.report))
 }
 
-/// What the open notice says about an .ods file (translated by the interface's catalogs).
-pub(crate) const ODS_NOTICE: &str = "LibreOffice Calc file (.ods): values, formulas, formatting, merged cells, comments and charts are kept.";
 /// Said when the file has what Lusk Tab does not keep; Save then asks for a new name.
 pub const ODS_PARTIAL_NOTICE: &str = "This LibreOffice file also has images, drawings, conditional formatting or data validation, which Lusk Tab does not keep. Save it under a new name to keep the original file whole.";
 /// Said once when a chart could not be read.
@@ -560,8 +558,9 @@ impl Import {
     fn new(styles: style::OdsStyles) -> Self {
         let mut wb = Workbook::new();
         wb.sheets.clear();
-        let mut report = ReadReport::default();
-        report.warn(ODS_NOTICE);
+        // Lusk Tab : plus de message à chaque ouverture d'un .ods pour dire que tout est repris ;
+        // seuls restent les avertissements utiles (ce qui n'a pas pu être gardé).
+        let report = ReadReport::default();
         // The document's default cell style becomes the workbook's Normal style.
         let base = Style::default();
         let normal = styles.resolve(styles.has_cell_style("Default").then_some("Default"), &base);

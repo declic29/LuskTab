@@ -2060,9 +2060,6 @@ pub(super) fn translate(text: &str) -> Option<&'static str> {
             "Le nom inscrit comme auteur des commentaires, des notes et des nouveaux classeurs"
         }
         // Lusk Tab : les avertissements à l'ouverture d'un fichier LibreOffice Calc (.ods).
-        "LibreOffice Calc file (.ods): values, formulas, formatting, merged cells, comments and charts are kept." => {
-            "Fichier LibreOffice Calc (.ods) : les valeurs, les formules, la mise en forme, les cellules fusionnées, les commentaires et les graphiques sont repris."
-        }
         "This LibreOffice file also has images, drawings, conditional formatting or data validation, which Lusk Tab does not keep. Save it under a new name to keep the original file whole." => {
             "Ce fichier LibreOffice contient aussi des images, des dessins, une mise en forme conditionnelle ou une validation des données, que Lusk Tab ne reprend pas. Enregistrez-le sous un autre nom pour garder le fichier d'origine intact."
         }
